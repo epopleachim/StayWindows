@@ -1,0 +1,10 @@
+#!/bin/sh
+# Fast format feedback. CI runs scripts/check.ps1, which is the full check.
+cd "$(dirname "$0")/.." || exit 1
+unformatted=$(gofmt -l .)
+if [ -n "$unformatted" ]; then
+  echo "gofmt would change these files, and this hook did not rewrite them:"
+  echo "$unformatted"
+  echo "Fix: pwsh -File scripts/fix.ps1"
+  exit 1
+fi
