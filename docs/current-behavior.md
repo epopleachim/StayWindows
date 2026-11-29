@@ -1,7 +1,7 @@
 # StayWindows: current behavior
 
 - **Scope:** repository skeleton on the working tree. No release and no installed tray exist.
-- **Verification basis:** uncommitted tree on `harness/staywindows-start`. After the module path change, `pwsh -File scripts/check.ps1` exited 0 with 21 tests. An earlier `pwsh -File scripts/bootstrap.ps1` ran here and on a clean directory copy. Detail is in [0001](evidence/0001-user-session-go-process.md).
+- **Verification basis:** acceptance of ADR 0001 and the risk-zone map, on `harness/staywindows-start`, merged to `main`. Detail and the check result are in [0001](evidence/0001-user-session-go-process.md).
 - **Coverage and gaps:** session control is exercised in process and through the built binary. Window restore, sleep, remote desktop, resolution changes, fullscreen games, virtual desktops, and the tray are not built.
 
 ## Purpose and boundaries
@@ -23,4 +23,4 @@ StayWindows is a user-session program for one Windows desktop. This skeleton sta
 
 ## Governing decisions
 
-[0001](adr/0001-user-session-go-process.md) is Proposed. It is not an accepted rule yet.
+[0001](adr/0001-user-session-go-process.md) is Accepted. Michael accepted it on 2026-11-29 in chat. The risk-zone map in [risk-zones.md](risk-zones.md) is accepted. Window restore is still not built.

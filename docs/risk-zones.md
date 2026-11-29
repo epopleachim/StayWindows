@@ -1,6 +1,6 @@
 # Risk zones
 
-Proposed during harness setup on 2026-11-29. Michael has not confirmed this map. Until then, agents treat the red rows as red.
+Accepted by Michael on 2026-11-29 in chat: "Accept ADR 0001, Accept Risk Zones, and merge." Agents treat the red rows as red.
 
 A person draws this map. Agents follow it. Zones follow how much damage a change could do and how hard it is to undo.
 

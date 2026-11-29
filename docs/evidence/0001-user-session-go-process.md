@@ -24,3 +24,15 @@
 - **Learned:** the GitHub repository responds and has no branches yet.
 - **Not tested or built:** window restore, tray, sleep, remote desktop, resolution, fullscreen exit, virtual desktops. Nothing was pushed. GitHub Actions has not run. Branch protection is not set.
 - **Owner follow-up:** Michael accepts or rejects ADR 0001. The copyright line says Michael, 2026. Say if that should be a full legal name. Say if the grant should be "or any later version" instead of GPL-3.0-only.
+
+## 2026-11-29: acceptance
+
+- **Spec and criteria:** no product spec. Michael accepted ADR 0001 as written, accepted the risk-zone map, and asked to merge `harness/staywindows-start` into `main`.
+- **Revision:** parent `a0a1a73dc39cb2ff7bb2f7a0ef3f1bcdeaa964df` on `harness/staywindows-start`. This entry is in the acceptance commit. That commit is merged to `main`. Nothing was pushed.
+- **Tests:** the existing session-control suite. No new product behavior.
+- **Command and result:** `pwsh -File scripts/check.ps1` exited 0 before `main` existed. It reported `tests: found 21 ran 21 skipped 0 failed 0`, `limits: files=19 max_complexity=11 max_lines=355 duplicates=0`, and govulncheck reported `No vulnerabilities found.` It printed `gap: changelog is not compared with main because main has no commits yet`.
+- **Confirmed:** the chat message accepts the numbered decision, including the user-session Go process, the module path, no network, GPL-3.0-only, and the copyright name Michael, 2026. The same message accepts the risk-zone map. Status is Accepted. The numbered decision was not rewritten. The status line, the acceptance pointer, and the last consequences sentence record that acceptance.
+- **Contradicted:** none observed.
+- **Learned:** `changelogFindings` still does not diff `CHANGELOG.md` against `main` after `main` exists. That remains a recorded gap.
+- **Not tested or built:** window restore, tray, sleep, remote desktop, resolution, fullscreen exit, virtual desktops. GitHub Actions has not run. Branch protection is not set. Nothing was pushed.
+- **Owner follow-up:** none for this acceptance. Push and branch protection stay open until Michael asks.

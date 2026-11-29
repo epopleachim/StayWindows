@@ -38,4 +38,4 @@ go run ./cmd/staywindows
 
 ## Decisions
 
-Hard-to-reverse decisions are ADRs in `docs/adr/`. Read the ones on a topic before changing it. Accepted ADRs are rules: follow them or propose an amending ADR. `docs/adr/0001-user-session-go-process.md` is Proposed, not Accepted.
+Hard-to-reverse decisions are ADRs in `docs/adr/`. Read the ones on a topic before changing it. Accepted ADRs are rules: follow them or propose an amending ADR. `docs/adr/0001-user-session-go-process.md` is Accepted.
