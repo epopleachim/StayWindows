@@ -1,6 +1,6 @@
 # Plan 0001: Level 2 harness
 
-- **Status:** harness is in the working tree, uncommitted
+- **Status:** merged to `main` after Michael accepted ADR 0001 and the risk-zone map on 2026-11-29
 - **Branch:** `harness/staywindows-start`
 - **Target:** Level 3 personal production tool. This plan stops at the Level 2 harness and its records. Window restore is a later spec.
 
@@ -15,6 +15,7 @@ Install one check, guardrails, a session-control skeleton, CI workflow text, and
 - [x] Bootstrap and the full check run on this tree, and bootstrap ran again on a clean directory copy
 - [x] Negative fixtures fail and the tree is restored
 - [x] Evidence paragraph filled from those commands
+- [x] Michael accepted ADR 0001 and the risk-zone map on 2026-11-29 and asked to merge to `main`
 
 ## Not in this plan
 

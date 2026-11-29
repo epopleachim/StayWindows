@@ -64,7 +64,7 @@ gofmt is the standard Go style. No project style file replaces it.
 | AR-3 | imports fence in `docs/architecture.md`, cycle check |
 | AR-4 | `App.Apply` is the only pause-flag write, and it requires an allowed decision |
 | AR-6 | stdin tokens are `^[a-z]{1,32}$`. A rejected line is not echoed |
-| WK-4 | `CHANGELOG.md` section. Comparison with `main` is a gap until `main` exists |
+| WK-4 | `CHANGELOG.md` must contain `## Unreleased`. The check does not diff changelog entries against `main` |
 | OP-1 to OP-5 | Not applicable. The program is not an agent tool or a model feature |
 
 ## Gaps
@@ -72,7 +72,7 @@ gofmt is the standard Go style. No project style file replaces it.
 | Rule | Why it cannot be enforced here | Instead |
 |---|---|---|
 | CK-8 | Local `origin` is https://github.com/epopleachim/StayWindows. Nothing is pushed, and branch protection is not set | `.github/workflows/check.yml` is the intended gate. Treat it as unverified until it has run and a red result blocks merge |
-| WK-4 diff | `main` has no commits | The check prints `gap: changelog is not compared with main` |
+| WK-4 diff | `changelogFindings` only checks that `## Unreleased` exists. While `main` has no commits it prints a gap line. After `main` exists it still does not compare changelog text | Comparison stays a recorded gap in `tools/check/docs.go` |
 | SE-3 action SHAs | Action tags float | Recorded in `docs/security.md`. Pin SHAs before the first public remote |
 | GR-2 host enforcement | The commit and push approval gate is a host prompt, not an OS boundary, and not a file in this repo | A person still has to approve commit and push in chat |
 | Deployment | There is no installer | Do not describe the skeleton as installed |

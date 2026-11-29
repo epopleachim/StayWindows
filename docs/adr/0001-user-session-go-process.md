@@ -1,9 +1,10 @@
 # 0001. StayWindows is a user-session Go process
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-29
 - **Deciders:** Michael
 - **Topics:** product, runtime, language
+- **Acceptance:** Michael, 2026-11-29, in chat: "Accept ADR 0001, Accept Risk Zones, and merge."
 
 ## Context
 
@@ -21,7 +22,7 @@ Switching a KVM source makes Windows pile windows onto the remaining monitor, an
 
 ## Consequences
 
-A service-shaped design is out. Features that need a settings window, Store-app relaunch, or undocumented virtual-desktop COM can reopen the language choice in a later ADR. The architecture check rejects module import cycles and unlisted third-party imports. Copies of the program stay under GPL-3.0-only. This record stays Proposed until Michael accepts it in his own words.
+A service-shaped design is out. Features that need a settings window, Store-app relaunch, or undocumented virtual-desktop COM can reopen the language choice in a later ADR. The architecture check rejects module import cycles and unlisted third-party imports. Copies of the program stay under GPL-3.0-only. Michael accepted this record on 2026-11-29. The numbered decision is frozen from that acceptance.
 
 ## Evidence
 
