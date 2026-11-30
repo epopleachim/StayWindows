@@ -4,13 +4,15 @@ package app
 
 import (
 	"fmt"
+	"sync/atomic"
 
 	"github.com/epopleachim/StayWindows/internal/access"
 )
 
 // App is the in-memory session. It does not move windows.
+// The pause flag is the one readers in other goroutines consult.
 type App struct {
-	paused bool
+	paused atomic.Bool
 }
 
 // New returns a running, unpaused session.
@@ -19,7 +21,8 @@ func New() *App {
 }
 
 // Paused reports the flag. Tests use it to show a refusal left the flag alone.
-func (a *App) Paused() bool { return a.paused }
+// Tray and placement may call it while Apply runs.
+func (a *App) Paused() bool { return a.paused.Load() }
 
 // Result is one response line.
 type Result struct {
@@ -38,17 +41,17 @@ func (r Result) Line() string {
 func (a *App) Apply(d access.Decision) Result {
 	action := string(d.Action())
 	if !d.Allowed() {
-		return Result{Kind: "refused", Action: action, Paused: a.paused}
+		return Result{Kind: "refused", Action: action, Paused: a.Paused()}
 	}
 	switch d.Action() {
 	case access.ActionPause:
-		a.paused = true
+		a.paused.Store(true)
 	case access.ActionResume:
-		a.paused = false
+		a.paused.Store(false)
 	case access.ActionStatus:
-		return Result{Kind: "ok", Action: action, Paused: a.paused}
+		return Result{Kind: "ok", Action: action, Paused: a.Paused()}
 	default:
-		return Result{Kind: "refused", Action: action, Paused: a.paused}
+		return Result{Kind: "refused", Action: action, Paused: a.Paused()}
 	}
-	return Result{Kind: "ok", Action: action, Paused: a.paused}
+	return Result{Kind: "ok", Action: action, Paused: a.Paused()}
 }

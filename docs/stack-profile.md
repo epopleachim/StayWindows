@@ -75,7 +75,7 @@ gofmt is the standard Go style. No project style file replaces it.
 | WK-4 diff | `changelogFindings` only checks that `## Unreleased` exists. While `main` has no commits it prints a gap line. After `main` exists it still does not compare changelog text | Comparison stays a recorded gap in `tools/check/docs.go` |
 | SE-3 action SHAs | Action tags float | Recorded in `docs/security.md`. Pin SHAs before the first public remote |
 | GR-2 host enforcement | The commit and push approval gate is a host prompt, not an OS boundary, and not a file in this repo | A person still has to approve commit and push in chat |
-| Deployment | There is no installer | Do not describe the skeleton as installed |
+| Deployment | `scripts/release.ps1 --commit` writes versioned zips and checksums. `scripts/install.ps1 --commit` copies into `%LOCALAPPDATA%\StayWindows` and adds a Start menu shortcut | Do not describe `go run` or a dry-run as installed. The check workflow does not publish a tag. `.github/workflows/release.yml` publishes only after a person pushes a matching tag, and that workflow has not run |
 
 ## Maintainability adoption
 

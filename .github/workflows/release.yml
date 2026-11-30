@@ -1,0 +1,33 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: package tests
+        shell: pwsh
+        run: pwsh -File scripts/release.Tests.ps1
+      - name: package
+        shell: pwsh
+        run: pwsh -File scripts/release.ps1 --commit -Version "${{ github.ref_name }}" -Output dist
+      - name: publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag
+          if ($version.StartsWith("v")) { $version = $version.Substring(1) }
+          gh release create "$tag" --title "StayWindows $tag" --notes-file dist/NOTES.txt "dist/staywindows-$version-windows-amd64.zip" "dist/staywindows-$version-windows-arm64.zip" "dist/SHA256SUMS"

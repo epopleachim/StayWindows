@@ -31,8 +31,9 @@ Technical-debt authority: [debt.md](debt.md). It is empty.
 | Date | Revision or preserved patch | Command and tool version | Scope | Report | Unavailable coverage |
 |---|---|---|---|---|---|
 | 2026-11-29 | uncommitted working tree on `harness/staywindows-start` | `pwsh -File scripts/check.ps1`, Go 1.27.4, staticcheck v0.8.2 | 19 Go files | max complexity 11, max file 355 lines, 0 duplicate blocks. Check exited 0 | nesting depth is not a separate number; it contributes to complexity |
+| 2026-11-29 | uncommitted `internal/place` on `place/in-memory-restore` | `pwsh -File scripts/check.ps1` | 22 Go files | max complexity 11, max file 355 lines, 0 duplicate blocks. Check exited 0, 32 tests | nesting depth is not a separate number; it contributes to complexity |
 
-One snapshot is a baseline, not a trend and not an exception.
+Two snapshots are not a trend and not an exception.
 
 - Comparison cadence: look again when the first window-restore behavior lands.
 - Gardening: Michael, at that same time. No scheduled job is installed.
