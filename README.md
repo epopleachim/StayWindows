@@ -1,6 +1,6 @@
 # StayWindows
 
-![StayWindows](assets/StayWindows%20Restore%20Orbit%20Logo.png)
+![StayWindows](assets/StayWindowsRestoreOrbitLogo.png)
 
 
 StayWindows v0.1 remembers window positions in memory and puts them back when the same monitor arrangement returns while this process is still running. An arrangement is each attached monitor's device name, origin, and size. A KVM switch that changes that set and then brings it back is the case this version covers. It runs in the interactive user session. Sleep, remote desktop, resolution changes, and fullscreen games are not in this version.
