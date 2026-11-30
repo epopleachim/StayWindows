@@ -14,8 +14,9 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $bin = Join-Path ([System.IO.Path]::GetTempPath()) ("staywindows-bootstrap-" + [guid]::NewGuid().ToString() + ".exe")
 try {
-    & go build -o $bin ./cmd/staywindows
+    & go build -ldflags=-H=windowsgui -o $bin ./cmd/staywindows
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    $env:STAYWINDOWS_TRAY = 'off'
     $output = "status`npause`nstatus" | & $bin
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     $text = ($output | Out-String)

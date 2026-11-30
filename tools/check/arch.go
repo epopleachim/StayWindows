@@ -285,6 +285,9 @@ func importFinding(relPath, pkg, target string, model *archModel) []Finding {
 			first = target[:i]
 		}
 		if strings.Contains(first, ".") {
+			if model.imports[pkg][target] {
+				return nil
+			}
 			return []Finding{{
 				Path:    relPath,
 				Message: "third-party import " + target + " is not part of this skeleton. Add it only after the dependency review in docs/security.md, then list the edge in docs/architecture.md.",

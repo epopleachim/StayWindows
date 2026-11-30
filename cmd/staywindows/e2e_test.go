@@ -47,7 +47,7 @@ func TestE2EOtherPrincipalChangesNothing(t *testing.T) {
 func buildBinary(t *testing.T) string {
 	t.Helper()
 	bin := filepath.Join(t.TempDir(), "staywindows.exe")
-	cmd := exec.Command("go", "build", "-o", bin, ".")
+	cmd := exec.Command("go", "build", "-ldflags=-H=windowsgui", "-o", bin, ".")
 	cmd.Env = cleanEnv()
 	out, err := cmd.CombinedOutput()
 	if err != nil {
@@ -59,7 +59,8 @@ func buildBinary(t *testing.T) string {
 func runBinary(t *testing.T, bin string, extra []string, script string) string {
 	t.Helper()
 	cmd := exec.Command(bin)
-	cmd.Env = append(cleanEnv(), extra...)
+	cmd.Env = append(cleanEnv(), "STAYWINDOWS_TRAY=off")
+	cmd.Env = append(cmd.Env, extra...)
 	cmd.Stdin = strings.NewReader(script)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
@@ -76,7 +77,9 @@ func runBinary(t *testing.T, bin string, extra []string, script string) string {
 func cleanEnv() []string {
 	var env []string
 	for _, entry := range os.Environ() {
-		if strings.HasPrefix(entry, "STAYWINDOWS_PRINCIPAL=") {
+		if strings.HasPrefix(entry, "STAYWINDOWS_PRINCIPAL=") ||
+			strings.HasPrefix(entry, "STAYWINDOWS_TRAY=") ||
+			strings.HasPrefix(entry, "STAYWINDOWS_PLACEMENT=") {
 			continue
 		}
 		env = append(env, entry)

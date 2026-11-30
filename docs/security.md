@@ -22,4 +22,12 @@ The skeleton's own code imports the standard library only. Tool binaries are Go 
 
 A new module import is reviewed against this file before it is added, including the packages it pulls in. The architecture check rejects an unlisted third-party import. `go.sum` is the lock. The build uses `GOSUMDB=sum.golang.org` and does not need a production credential.
 
+`golang.org/x/sys/windows` is reviewed and approved for the Win32 adapter under [ADR 0003](adr/0003-win32-dependency-x-sys-windows.md): an official Go-team subrepository, BSD-3-Clause and compatible with GPL-3.0-only, pure Go with no cgo, and pulling in only the standard library and its own `golang.org/x/sys` module. It is pinned in `go.mod` and `go.sum` when the `internal/windesktop` adapter first imports it, and `govulncheck` covers it from then. The product code imports the standard library only until that adapter lands.
+
 GitHub Actions use `actions/checkout@v4` and `actions/setup-go@v5` by tag, not by commit SHA. That pin is still open. Local `origin` is https://github.com/epopleachim/StayWindows. Nothing has been pushed, so those actions have not run here.
+
+## Placement
+
+Recorded 2026-11-29 when [in-memory arrangement restore](specs/0001-in-memory-arrangement-restore.md) was agreed. Not built.
+
+The process will be able to move other programs' windows. The agreed mitigations are: only principal `session-user` updates memory or moves windows; pause blocks moves; an elevated window moves only when this process is elevated; a window on another virtual desktop, or whose desktop is unknown, stays; one window that cannot be moved stays and the others still move. This slice stores no file of window titles and opens no network connection. GitHub Actions must not move real windows.
